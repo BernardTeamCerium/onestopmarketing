@@ -727,8 +727,9 @@
     var incoming;
     try { incoming = JSON.parse(b64decode(m[1])); } catch (e) { return; }
     if (!Array.isArray(incoming) || !incoming.length) return;
-    // Clear the hash so a refresh doesn't re-import
-    history.replaceState(null, "", location.pathname);
+    // Clear the hash so a refresh doesn't re-import (guard: some sandboxed
+    // frames restrict history API — importing must still proceed if it throws).
+    try { history.replaceState(null, "", location.pathname); } catch (e) { location.hash = ""; }
     incoming.forEach(function (t) {
       tasks.push({
         id: uid(), title: t.title || "Untitled", notes: t.notes || "",
