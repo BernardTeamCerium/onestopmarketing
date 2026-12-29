@@ -288,8 +288,8 @@
     // actions
     var actions = document.createElement("div");
     actions.className = "task-actions";
-    actions.appendChild(iconBtn("📅", "Add to Google Calendar", function () { window.open(gcalUrl(t), "_blank", "noopener"); }));
-    actions.appendChild(iconBtn("✉", "Email this task", function () { window.location.href = mailtoUrl(t); }));
+    actions.appendChild(iconLink("📅", "Add to Google Calendar", gcalUrl(t)));
+    actions.appendChild(iconLink("✉", "Email this task", mailtoUrl(t)));
     actions.appendChild(iconBtn("✎", "Edit task", function () { editTask(t.id); }));
     actions.appendChild(iconBtn("🗑", "Delete task", function () { removeTask(t.id); }, true));
 
@@ -306,6 +306,17 @@
     b.textContent = label;
     b.addEventListener("click", fn);
     return b;
+  }
+
+  // Anchor styled as an icon button — works everywhere, including sandboxed
+  // frames where window.open is blocked (the viewer opens it outside the page).
+  function iconLink(label, title, href) {
+    var a = document.createElement("a");
+    a.className = "icon-btn";
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.title = title; a.setAttribute("aria-label", title);
+    a.textContent = label;
+    return a;
   }
 
   function chips(t, di) {
